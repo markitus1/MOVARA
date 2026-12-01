@@ -1,2 +1,0 @@
-# MOVARA
-Entrenament de força
