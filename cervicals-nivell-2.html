@@ -91,7 +91,7 @@ function show(next){
  for(const el of document.querySelectorAll('.screen'))el.hidden=el.id!==next;
  if(next==='game')$('gameFrame').srcdoc=diana;
  if(next==='iso'){isoIndex=0;phase='ready';kind='hold';remain=15000;$('goRow').hidden=true;$('isoFinish').hidden=true;$('isoToggle').hidden=false;$('isoStop').hidden=false;renderIso()}
- if(next==='rowing'){rowPhase='first';rowRemain=30000;renderRow()}
+ if(next==='rowing'){rowPhase='first';rowRemain=30000;renderRow();const video=$('rowVideo');video.currentTime=0;if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&!document.hidden)video.play().catch(()=>{})}
  if(next==='finish')renderDiary()
  window.scrollTo(0,0);
 }

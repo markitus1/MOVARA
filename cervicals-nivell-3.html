@@ -82,8 +82,16 @@ const exercises=[
 let current='home', index=0, set=1, side=0, stage='work', seconds=45, deadline=0,timer=null, playing=false,visual=null,frame=0;
 function clearTimer(){if(timer!==null)clearInterval(timer);timer=null}
 function stopVisual(){if(visual!==null)clearInterval(visual);visual=null;$('walkVideo').pause();playing=false}
+function startVisual(){
+ if(current!=='exercise'||playing)return;
+ if(index===2){
+  const video=$('walkVideo');
+  playing=true;image();
+  video.play().catch(()=>{if(current==='exercise'&&index===2){playing=false;image()}});
+ }else{playing=true;frame=1-frame;image();visual=setInterval(()=>{frame=1-frame;image()},1100)}
+}
 function show(screen){clearTimer();stopVisual();current=screen;for(const el of document.querySelectorAll('.screen'))el.hidden=el.id!==screen;if(screen==='finish')renderDiary();window.scrollTo(0,0)}
-function showStep(i){show('exercise');index=i;$('walkVideo').currentTime=0;set=1;side=0;stage='work';seconds=i===2?30:0;frame=0; render()}
+function showStep(i){show('exercise');index=i;$('walkVideo').currentTime=0;set=1;side=0;stage='work';seconds=i===2?30:0;frame=0; render();if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&!document.hidden)startVisual()}
 function image(){const e=exercises[index], isWalk=index===2;$('walkVideo').hidden=!isWalk;$('panel').hidden=isWalk;if(isWalk){$('visualLabel').textContent='Marxa amb càrregues';$('visualToggle').textContent=playing?'Pausar vídeo':'Veure moviment';return}$('panel').style.transform=index===0&&side===1?'scaleX(-1)':'';$('panel').style.backgroundPosition=(frame?'100%':'0%')+' '+(index*50)+'%';$('panel').setAttribute('aria-label',e.name+': '+e.captions[frame]);$('visualLabel').textContent=e.captions[frame];$('visualToggle').textContent=playing?'Pausar seqüència':'Veure seqüència'}
 function render(){const e=exercises[index];$('name').textContent=e.name;$('pattern').textContent=e.pattern;$('dose').textContent=e.dose;$('instruction').textContent=e.instruction;$('counter').textContent=(index+1)+' de 3';[...document.querySelectorAll('.seg')].forEach((el,i)=>el.classList.toggle('on',i<=index));$('previous').disabled=index===0;$('skip').textContent=index===2?'Acabar sessió':'Següent exercici';image();
  const rest=stage==='rest'||stage==='restPaused'||stage==='restDone',walk=index===2, timed=rest||walk&&stage!=='finished';
@@ -98,7 +106,7 @@ function startClock(next,se){clearTimer();stage=next;seconds=se;deadline=perform
 function pause(){if(stage!=='walking'&&stage!=='rest')return;seconds=Math.max(0,(deadline-performance.now())/1000);clearTimer();stage=stage==='walking'?'walkPaused':'restPaused';render()}
 function completeSet(){if(set===1){startClock('rest',45)}else{stage='finished';seconds=0;render()}}
 function act(){if(stage==='finished'){if(index===2)show('finish');else showStep(index+1);return}if(stage==='rest'){pause();return}if(stage==='restPaused'){startClock('rest',seconds);return}if(stage==='restDone'){set=2;side=0;stage='work';seconds=index===2?30:0;render();return}if(stage==='walking'){pause();return}if(stage==='walkPaused'){startClock('walking',seconds);return}if(index===2){startClock('walking',30);return}if(index===0&&side===0){side=1;render();return}completeSet()}
-$('start').onclick=()=>showStep(0);$('action').onclick=act;$('back').onclick=()=>show('home');$('stop').onclick=()=>show('finish');$('previous').onclick=()=>{if(index>0)showStep(index-1)};$('skip').onclick=()=>index===2?show('finish'):showStep(index+1);$('visualToggle').onclick=()=>{if(playing){stopVisual();image()}else if(index===2){playing=true;$('walkVideo').play().catch(()=>{playing=false;image()});image()}else{playing=true;frame=1-frame;image();visual=setInterval(()=>{frame=1-frame;image()},1100)}};$('restart').onclick=()=>show('home');
+$('start').onclick=()=>showStep(0);$('action').onclick=act;$('back').onclick=()=>show('home');$('stop').onclick=()=>show('finish');$('previous').onclick=()=>{if(index>0)showStep(index-1)};$('skip').onclick=()=>index===2?show('finish'):showStep(index+1);$('visualToggle').onclick=()=>{if(playing){stopVisual();image()}else startVisual()};$('restart').onclick=()=>show('home');
 function renderDiary(){
  const row=readHomeDiary()[dayKey()]||{};
  document.querySelectorAll('[data-mark]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mark===row.status)));
