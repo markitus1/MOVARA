@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="ca"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>MOVARA · Joc cervical</title>
+<style>
+*{box-sizing:border-box} :root{font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#142d23;background:#f1f3eb;font-synthesis:none} body{margin:0}button{font:inherit;cursor:pointer;min-height:44px}button:focus-visible{outline:3px solid #446c59;outline-offset:3px}.shell{width:min(100%,520px);margin:0 auto;padding:20px 20px 40px}.brand{font-weight:850;font-size:15px;letter-spacing:2px}.private{color:#526a5c;font-size:12px;font-weight:650;margin-top:8px}.pill{font-size:12px;text-transform:uppercase;letter-spacing:.1em;color:#507560;font-weight:800;margin:20px 0 7px}h1{font-size:clamp(28px,6.7vw,40px);line-height:1.04;letter-spacing:-.05em;margin:0 0 10px}.lead{font-size:16px;line-height:1.45;color:#45574b;margin:0 0 18px}.tabs{display:flex;padding:5px;border:1px solid #d5ded2;background:#e6ebe2;border-radius:20px;margin:0 0 18px;gap:4px}.tabs button{border:0;border-radius:15px;background:transparent;color:#365547;font-weight:750;flex:1}.tabs button[aria-pressed=true]{background:white;box-shadow:0 2px 6px #193a2310;color:#183d2b}.card{background:white;border:1px solid #e0e7dc;border-radius:27px;padding:20px;box-shadow:0 10px 24px #1c3e200a}.top{display:flex;align-items:center;justify-content:space-between;color:#5a7160;font-size:13px;font-weight:650}.top strong{color:#244e36}.progress{height:6px;border-radius:8px;background:#e8eee7;margin:12px 0 17px;overflow:hidden}.bar{height:100%;background:#60916b;border-radius:8px;transition:width .2s ease}.board{position:relative;width:min(100%,250px);aspect-ratio:1;margin:3px auto 11px}.field{width:100%;height:100%;display:block}.board .point{position:absolute;display:flex;align-items:center;justify-content:center;transform:translate(-50%,-50%);border-radius:50%;height:48px;width:48px;background:#eff3ea;border:1px solid #e4e9e2;color:#96a998;font-weight:800;font-size:14px}.point.left{left:18%;top:50%}.point.middle{left:50%;top:50%}.point.right{left:82%;top:50%}.point.up{left:50%;top:18%}.point.down{left:50%;top:82%}.point.active{width:64px;height:64px;background:#cbe88c;border:2px solid #52793d;color:#193e20;box-shadow:0 0 0 7px #cbe88c42}.point .dot{display:block;width:17px;height:17px;border-radius:50%;background:#234e30}.arrow{font-size:38px;line-height:1}.board[data-mode=clock] .point.active{background:#cbe88c}.board[data-mode=clock] .field .rings{display:none}.board[data-mode=target] .field .clockface{display:none}.board[data-mode=target] .point:not(.active){border:1px dotted #b7c8b6;background:#f5f7f3}.board[data-mode=target] .point:not(.active) .dot{background:#b3c5b2;width:11px;height:11px}.cue{text-align:center;font-size:25px;line-height:1.2;letter-spacing:-.035em;margin:0 0 8px;font-weight:850}.instruction{text-align:center;color:#506859;font-size:15px;line-height:1.45;min-height:44px;margin:0 0 17px}.primary{display:block;width:100%;min-height:60px;border:0;border-radius:18px;background:#1f5538;color:white;font-size:19px;font-weight:800}.primary:active{background:#143c26}.subrow{display:flex;gap:10px;justify-content:space-between;margin-top:10px}.subrow button,.secondary{flex:1;background:transparent;border:0;color:#315a40;font-weight:700;min-height:44px}.note{font-size:12.5px;line-height:1.5;color:#596b5e;margin-top:16px}.finish{display:none;text-align:center;padding:35px 6px}.finish h2{margin-bottom:8px;font-size:26px}.paused .board{opacity:.65}.paused .cue{color:#536a57}.hidden{display:none!important}.sr{position:absolute;left:-10000px;top:auto;width:1px;height:1px;overflow:hidden}@media(max-width:350px){.shell{padding:16px 12px}.card{padding:15px}.point.active{width:63px;height:63px}.board .point{width:51px;height:51px}.board .point.active{width:65px;height:65px}}
+.tabs button{font-size:clamp(11px,3.4vw,14px);padding:6px 4px;line-height:1.13}.board #points{position:absolute;inset:0}.board .point{height:36px;width:36px;z-index:1}.board .point.active{height:60px;width:60px;z-index:3}.board[data-density="many"] .point{height:28px;width:28px;font-size:12px}.board[data-density="many"] .point.active{height:50px;width:50px;font-size:17px}.board .point[data-hour="0"]{left:50%;top:50%}.board .point .dot{width:13px;height:13px}.board[data-density="many"] .point:not(.active){border-color:#dbe4d7}.board[data-density="many"] .point:not(.active){color:#829982}.board[data-density="many"] .point.active{color:#193d20;font-weight:850}.private{font-size:11.5px}
+.brand,.return-link{color:#315a40;text-decoration:none}.return-link{display:block;font-weight:750;margin:18px 0 0;text-align:center;padding:12px;border-top:1px solid #d5ded2}</style></head>
+<body><main class="shell"><a class="brand" href="./#patient/program/neck" aria-label="Tornar a Cervicals">← MOVARA</a><div class="private">Fes només la variant que has practicat a consulta.</div><p class="pill">Cervicals · Nivell 2 · Control i estabilitat</p><h1 id="game-title">Diana cervical</h1><p class="lead" id="game-desc">El joc et mostra una direcció. Gira suaument cap a un punt de l’habitació i torna al centre abans de marcar «Fet».</p>
+<div class="tabs" aria-label="Tria la variant del joc"><button id="basic" type="button" aria-pressed="true">1 · Bàsic</button><button id="random" type="button" aria-pressed="false">2 · Canvis</button><button id="diagonal" type="button" aria-pressed="false">3 · Diagonals</button></div>
+<section class="card"><div id="play"><div class="top"><span id="counter">Direccions · Pas 1 de 4</span><strong id="remaining">Cada 5 s</strong></div><div class="progress" aria-hidden="true"><div class="bar" id="bar"></div></div>
+<div class="board" id="board" data-mode="target" aria-hidden="true"><svg class="field" viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg"><rect x="4" y="4" width="292" height="292" rx="146" fill="#f3f6ef"/><g class="clockface" fill="none" stroke="#cfddcc" stroke-width="2"><circle cx="150" cy="150" r="127"/><path d="M150 31v16M150 253v16M31 150h16M253 150h16M66 66l8 8M234 234l-8-8M234 66l-8 8M66 234l8-8"/></g><g class="rings" fill="none" stroke="#dce8d9" stroke-width="1.5"><circle cx="150" cy="150" r="125"/><circle cx="150" cy="150" r="88"/><circle cx="150" cy="150" r="49"/><path d="M20 150H280 M150 20V280" stroke-dasharray="4 7"/></g></svg><div id="points"></div></div>
+<div aria-live="polite"><h2 class="cue" id="cue"></h2><p class="instruction" id="instruction"></p></div>
+<button class="primary" id="done" type="button">Començar</button><div class="subrow"><button id="pause" type="button">Fer una pausa</button><button id="end" type="button">Acabar ara</button></div></div>
+<div class="finish" id="finish" role="status"><h2 id="finishTitle">Has acabat la diana</h2><p class="lead">No es desa cap resultat automàticament. Segueix la teva pauta.</p><button class="primary" id="again" type="button">Tornar a començar</button></div></section>
+<p class="note">La diana marca una direcció, no un angle que calgui assolir. No cal forçar el ritme. Pausa o acaba si no et trobes bé. No hi ha càmera ni puntuació.</p><a class="return-link" href="./#patient/program/neck">Tornar als exercicis de Cervicals</a>
+</main><script>
+const cardinal=[9,3,12,6],diagonal=[1,7,2,8,4,10,5,11];
+const config={
+ basic:{title:'Diana bàsica',ms:5000,centerMs:2000,description:'Quatre direccions previsibles · 5 s per canvi.'},
+ random:{title:'Diana aleatòria',ms:4000,centerMs:1500,description:'Vuit indicacions en ordre variable · 4 s per canvi.'},
+ diagonal:{title:'Diana multidireccional',ms:5000,centerMs:2000,description:'Vuit direccions obliqües del rellotge · 5 s per canvi.'}
+};
+const labels={0:'Torna al centre',1:'Amunt i dreta',2:'Amunt i dreta',3:'Dreta',4:'Avall i dreta',5:'Avall i dreta',6:'Avall',7:'Avall i esquerra',8:'Avall i esquerra',9:'Esquerra',10:'Amunt i esquerra',11:'Amunt i esquerra',12:'Amunt'};
+function shuffled(list){const result=[...list];for(let i=result.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[result[i],result[j]]=[result[j],result[i]]}return result}
+function sequence(forMode){
+ if(forMode==='basic')return [...cardinal];
+ if(forMode==='diagonal')return [...diagonal];
+ const first=shuffled(cardinal),second=shuffled(cardinal);
+ if(first.at(-1)===second[0])[second[0],second[1]]=[second[1],second[0]];
+ return [...first,...second];
+}
+let mode='basic',directions=sequence(mode),i=0,phase='ready',remaining=config[mode].ms,deadline=0,interval=null,lastShown=null;
+const $=id=>document.getElementById(id);
+function stopClock(){if(interval!==null)clearInterval(interval);interval=null}
+function currentHour(){return phase==='ready'||remaining<=config[mode].centerMs?0:directions[i]}
+function render(){
+ const ended=phase==='ended'||phase==='complete';
+ $('play').classList.toggle('hidden',ended);$('finish').style.display=ended?'block':'none';
+ $('finishTitle').textContent=phase==='ended'?'Has acabat aquí':'Has acabat la diana';
+ $('game-title').textContent=config[mode].title;
+ $('game-desc').textContent=config[mode].description;
+ for(const m of Object.keys(config))$(m).setAttribute('aria-pressed',mode===m);
+ if(ended)return;
+ const current=currentHour(),many=mode==='diagonal';
+ $('board').dataset.density=many?'many':'few';
+ $('board').parentElement.classList.toggle('paused',phase==='paused');
+ const hours=many?[1,2,3,4,5,6,7,8,9,10,11,12]:cardinal;
+ $('points').replaceChildren();
+ for(const h of [0,...hours]){
+  const el=document.createElement('span');el.className='point'+(h===current?' active':'');
+  el.dataset.hour=String(h);
+  if(h){const r=h*Math.PI/6;el.style.left=(50+38*Math.sin(r))+'%';el.style.top=(50-38*Math.cos(r))+'%'}
+  if(many&&h){el.textContent=String(h)}
+  else{const v=document.createElement('span');v.className='dot';el.append(v)}
+  $('points').append(el)
+ }
+ $('counter').textContent=phase==='ready'?'Direccions · '+directions.length+' indicacions':'Direccions · Pas '+(i+1)+' de '+directions.length;
+ $('cue').textContent=phase==='ready'?'Preparat?':phase==='paused'?'En pausa':many&&current?current+' h · '+labels[current]:labels[current];
+ $('instruction').textContent=phase==='ready'?'Seu còmodament i situa el mòbil davant teu.':phase==='paused'?'Reprèn el joc quan et vingui de gust.':current===0?'Torna suaument a mirar endavant.':'Mou el cap amb suavitat, sense forçar el rang.';
+ $('done').textContent=phase==='ready'?'Començar':phase==='paused'?'Reprendre':'Pausar';
+ $('pause').classList.toggle('hidden',phase!=='ready');
+ $('pause').textContent='Canvi cada '+config[mode].ms/1000+' segons';$('pause').disabled=true;
+ lastShown=current;renderProgress();
+}
+function renderProgress(){
+ const ms=config[mode].ms;
+ $('bar').style.width=(phase==='ready'?0:Math.min(100,(i+(ms-remaining)/ms)/directions.length*100))+'%';
+ $('remaining').textContent=phase==='ready'?(ms/1000)+' s per canvi':phase==='paused'?'En pausa':Math.ceil(remaining/1000)+' s per al canvi';
+}
+function tick(){
+ if(phase!=='running')return;
+ remaining=Math.max(0,deadline-performance.now());
+ if(remaining===0){i+=1;if(i===directions.length){phase='complete';stopClock();render();return}
+   remaining=config[mode].ms;deadline=performance.now()+remaining;render();return}
+ if(currentHour()!==lastShown)render();else renderProgress();
+}
+function go(){phase='running';deadline=performance.now()+remaining;stopClock();interval=setInterval(tick,100);render()}
+function pause(){if(phase!=='running')return;remaining=Math.max(1,deadline-performance.now());phase='paused';stopClock();render()}
+function reset(){stopClock();i=0;directions=sequence(mode);remaining=config[mode].ms;phase='ready';render()}
+for(const m of Object.keys(config))$(m).onclick=()=>{mode=m;reset()}
+$('done').onclick=()=>{if(phase==='running')pause();else if(phase==='ready'||phase==='paused')go()};
+$('end').onclick=()=>{stopClock();phase='ended';render()};$('again').onclick=reset;
+document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()});
+render()
+</script></body></html>
