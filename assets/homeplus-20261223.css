@@ -1,0 +1,25 @@
+#movara-update-slot:empty{display:none}
+#movara-update-slot{box-sizing:border-box;width:min(100% - 28px,1120px);margin:12px auto 0}
+.movara-home-banner{border:1px solid #9db8a2;background:#e6efdf;color:#214e38;border-radius:12px;display:flex;align-items:center;justify-content:space-between;gap:8px 12px;flex-wrap:wrap;padding:12px 14px}
+.movara-home-banner strong{font-size:1rem}
+.movara-home-banner>div{display:flex;gap:8px;flex-wrap:wrap}
+.movara-home-banner button{font:inherit;min-height:44px;background:#285c45;color:white;padding:7px 12px;border:1px solid #285c45;border-radius:8px;cursor:pointer}
+.movara-home-banner button+button{background:white;color:#285c45;border-color:#acc3ae}
+.movara-activity-week{box-sizing:border-box;border:1px solid #d6dfd0;border-radius:13px;background:#fffef9;color:#294a36;padding:13px 15px;margin:12px 0}
+.movara-week-heading{display:flex;justify-content:space-between;align-items:baseline;gap:6px;flex-wrap:wrap}
+.movara-week-heading strong{font-size:1rem}
+.movara-week-heading span{font-size:.88rem;color:#436249}
+.movara-activity-week ol{list-style:none;padding:0;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin:10px 0 8px}
+.movara-activity-week li{display:grid;justify-items:center;gap:4px;font-size:.73rem;line-height:1.2;min-width:0}
+.movara-activity-week li b{font-size:1rem;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#eef1e8;border:1px solid #d3dbcf;color:#58715b}
+.movara-activity-week li b[data-state=done]{background:#d7e9ca;color:#245436;border-color:#a9c49b}
+.movara-activity-week li b[data-state=partial]{background:#f3e8cd;color:#6b542b;border-color:#d6bd8b}
+.movara-activity-week li b[data-state=none]{background:#e7e8e4;color:#545b53;border-color:#c5ccc1}
+.movara-activity-week small,.movara-diary-legend{font-size:.75rem;color:#43594a;line-height:1.5;display:block}
+.patient-today button.movara-change-guide,.home-diary button.movara-change-guide{font:inherit;border:0;text-decoration:underline;text-underline-offset:3px;color:#24563c;background:transparent;cursor:pointer;min-height:44px;padding:8px 4px;display:block;margin:2px auto}
+#movara-change-hint{background:#e9f1e2;padding:10px;border-radius:9px;color:#2d513b;margin:8px 0}
+#patient-program-title{scroll-margin-top:12px}
+.home-diary .diary-week.diary-fortnight{grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.home-diary .diary-fortnight button{min-height:69px}
+.home-diary .diary-fortnight button[data-state=none]{background:#eaebe6}
+@media(min-width:650px){.home-diary .diary-week.diary-fortnight{grid-template-columns:repeat(5,minmax(0,1fr))}}
