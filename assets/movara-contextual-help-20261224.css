@@ -1,0 +1,22 @@
+/* MOVARA contextual disclosures: accessible on mouse, keyboard and touch. */
+.movara-help-btn{appearance:none;display:inline-flex;align-items:center;justify-content:center;gap:6px;border:0;background:transparent;color:inherit;font:inherit;cursor:pointer;padding:0;min-height:32px;text-align:start}
+.movara-help-icon{display:inline-grid;place-items:center;width:20px;height:20px;flex:none;border:1.5px solid currentColor;border-radius:50%;font:700 13px/1 system-ui,sans-serif}
+.movara-help-dose{appearance:none;border:1px solid transparent;cursor:pointer;font:inherit;color:inherit;width:100%;position:relative}
+.movara-help-dose small{display:flex;align-items:center;justify-content:center;gap:5px}
+.movara-help-dose .movara-help-icon{width:17px;height:17px;font-size:11px}
+.movara-help-btn:focus-visible,.movara-help-dose:focus-visible,.movara-help-close:focus-visible{outline:3px solid #6c985e;outline-offset:3px}
+.movara-help-btn:hover .movara-help-icon,.movara-help-dose:hover .movara-help-icon{background:#214d38;color:#fff}
+.movara-help-line{display:flex;align-items:center;gap:6px;min-width:0}
+.movara-help-line .movara-help-btn{flex:none;padding:0 6px}
+.movara-help-line label{margin:0}
+.movara-help-tooltip{position:fixed;z-index:10000;max-width:min(290px,calc(100vw - 24px));padding:10px 13px;border-radius:12px;background:#214d38;color:#fff;font:14px/1.45 system-ui,sans-serif;box-shadow:0 5px 18px #162b2840;pointer-events:none;text-align:start}
+.movara-help-dialog{box-sizing:border-box;width:min(410px,calc(100% - 32px));max-height:calc(100% - 40px);margin:auto;padding:23px;border:1px solid #c9dbc1;border-radius:24px;color:#203d30;background:#fff;box-shadow:0 20px 70px #112c2850;font:16px/1.5 system-ui,sans-serif;text-align:start;overflow:auto}
+.movara-help-dialog::backdrop{background:#162e275c}
+.movara-help-dialog h2{font-size:23px;line-height:1.2;margin:0 0 12px;color:#214d38}
+.movara-help-dialog p{margin:0 0 12px}
+.movara-help-dialog .movara-help-example{padding:14px;background:#e8f0df;border-radius:14px;font-weight:650}
+.movara-help-dialog .movara-help-close{width:100%;min-height:46px;padding:10px 14px;border:0;border-radius:13px;font:inherit;font-weight:750;color:#fff;background:#214d38;cursor:pointer;margin-top:8px}
+.movara-help-note-title{display:inline-flex;gap:5px;align-items:center}
+.movara-field-label{font-size:13px;color:var(--muted)}
+.movara-field-label select{display:block;width:100%;margin-top:5px}
+@media (max-width:370px){.movara-help-dose{padding-inline:3px}.movara-help-dose .movara-help-icon{width:16px;height:16px}.movara-help-dialog{padding:19px}}
