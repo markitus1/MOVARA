@@ -12,7 +12,7 @@
 #demoVideo{height:auto;max-height:300px;aspect-ratio:4/3;object-fit:contain;background:#dce7d7}
 #demoVideo.mirror{transform:scaleX(-1)}
 .knee-phase{display:inline-flex;padding:6px 12px;border-radius:20px;background:#dceec7;color:#235333;font-size:13px;font-weight:800;margin-bottom:8px}
-#durationChoice{grid-template-columns:repeat(2,1fr);margin:8px 0 12px}.status{min-height:77px}#demoVideo{aspect-ratio:4/3;width:100%;height:auto;max-height:300px}</style></head><body><main class="shell">
+#durationChoice{grid-template-columns:repeat(2,1fr);margin:8px 0 12px}.status{min-height:77px}#demoVideo{aspect-ratio:4/3;width:100%;height:auto;max-height:300px}</style><script src="/MOVARA/assets/movara-session-store-20261224.js"></script></head><body><main class="shell">
 <div class="header"><a class="brand" href="./#patient/program/knee" style="color:inherit;text-decoration:none">← MOVARA</a><span class="badge">NIVELL 3</span></div>
 <section class="screen" id="home"><p class="eyebrow">Genoll · Nivell 3</p><h1>Força i capacitat</h1><p class="lead">Cinc exercicis per guanyar força i capacitat en el dia a dia.</p><div class="card"><div class="row"><span class="num">1</span><div><strong>Aixecar-se de la cadira amb càrrega lleugera</strong><small>2 × 8–12 repeticions</small></div></div><div class="row"><span class="num">2</span><div><strong>Estocada enrere amb suport de cadira</strong><small>2 × 6–10 per cama</small></div></div><div class="row"><span class="num">3</span><div><strong>Frontissa de maluc amb càrrega lleugera</strong><small>2 × 8–12 repeticions</small></div></div><div class="row"><span class="num">4</span><div><strong>Passos laterals amb goma</strong><small>3 sèries · 2–3 passos cap a cada costat</small></div></div><div class="row"><span class="num">5</span><div><strong>Farmer carry unilateral</strong><small>2 × 30″ per costat</small></div></div></div><button class="primary" id="start">Començar entrenament</button><button class="textbutton compact" id="pinGuide">Guardar aquesta guia a Avui</button><p class="foot" id="pinNotice" role="status"></p><a class="textbutton" style="display:inline-block;padding:12px 0" href="./#diari">El meu diari →</a><p class="foot">Descans orientatiu de 45″ entre sèries. Segueix només la pauta que has practicat a consulta.</p></section>
 <section class="screen" id="exercise" hidden>
@@ -23,7 +23,7 @@
 <p class="note" id="instruction"></p><div class="status"><span id="setLabel"></span><b id="cue"></b><div class="bar-outer" id="barOuter" hidden><div class="bar" id="bar"></div></div></div>
 <button class="primary" id="action"></button><button class="secondary compact" id="stop">Acabar ara</button><div class="links"><button class="textbutton" id="previous">Anterior</button><button class="textbutton" id="skip">Següent exercici</button></div></div>
 <p class="foot">Segueix el recorregut i la pauta practicats amb el fisio. Fes servir els suports i la càrrega acordats. Atura’t si no et trobes bé.</p></section>
-<section class="screen" id="finish" hidden><p class="eyebrow">Fi de la sessió</p><h1>Has acabat aquí</h1><div class="card"><h2>Has fet exercici avui?</h2><p class="lead">Marca el que has fet. Es desa només en aquest navegador.</p><div class="preview-mark"><button data-mark="done" aria-pressed="false">✓ Feta</button><button data-mark="partial" aria-pressed="false">En part</button><button data-mark="none" aria-pressed="false">Avui no</button></div><p id="markNote" role="status" class="foot"></p><details class="compact"><summary>Dolor abans i després (opcional)</summary><div style="display:grid;gap:12px;margin:12px 0"><label>Dolor abans <select id="painBefore" aria-label="Dolor abans"></select></label><label>Dolor després <select id="painAfter" aria-label="Dolor després"></select></label></div><p class="foot">No canvia la pauta.</p><button class="secondary" id="savePain">Desar dolor</button></details></div><a class="secondary" style="display:block;text-align:center;text-decoration:none" href="./#diari">Veure el meu diari</a><button class="textbutton compact" id="restart">Tornar a l’inici</button></section>
+<section class="screen" id="finish" hidden><p class="eyebrow">Fi de la sessió</p><h1>Has acabat aquí</h1><div class="card"><h2>Com ha anat aquesta sessió?</h2><p class="lead">Marca el que has fet. Es desa només en aquest navegador.</p><div class="preview-mark"><button data-mark="done" aria-pressed="false">✓ Feta</button><button data-mark="partial" aria-pressed="false">En part</button><button data-mark="none" aria-pressed="false">No feta</button></div><p id="markNote" role="status" class="foot"></p><details class="compact"><summary>Dolor abans i després (opcional)</summary><div style="display:grid;gap:12px;margin:12px 0"><label>Dolor abans <select id="painBefore" aria-label="Dolor abans"></select></label><label>Dolor després <select id="painAfter" aria-label="Dolor després"></select></label></div><p class="foot">No canvia la pauta.</p><button class="secondary" id="savePain">Desar dolor</button></details></div><a class="secondary" style="display:block;text-align:center;text-decoration:none" href="./#diari">Veure el meu diari</a><button class="textbutton compact" id="restart">Tornar a l’inici</button></section>
 </main><script>const $=id=>document.getElementById(id);
 const homeDiaryKey='movara.patient-home-diary.v1'
 const homeDiaryStatus={done:'Feta',partial:'En part',none:'Avui no'}
@@ -84,7 +84,7 @@ const exercises=[{"name": "Aixecar-se de la cadira amb càrrega lleugera", "dose
 const restSeconds=45;
 let screen='home',index=0,set=1,side=0,stage='ready',seconds=0,deadline=0,timer=null,manualVideo=false,clockTotal=1;
 function clearClock(){if(timer!==null)clearInterval(timer);timer=null}
-function show(next){clearClock();$('demoVideo').pause();screen=next;for(const e of document.querySelectorAll('.screen'))e.hidden=e.id!==next;if(next==='finish')renderDiary();window.scrollTo(0,0)}
+function show(next){if(next==='home'){movaraSessionToken=null;movaraSessionDate=null;}clearClock();$('demoVideo').pause();screen=next;for(const e of document.querySelectorAll('.screen'))e.hidden=e.id!==next;if(next==='finish')renderDiary();window.scrollTo(0,0)}
 function playVisual(force=false){if(screen!=='exercise'||document.hidden)return;let v=$('demoVideo');v.muted=true;if(force||(!manualVideo&&!matchMedia('(prefers-reduced-motion: reduce)').matches))v.play().catch(()=>{});}
 function showStep(i){show('exercise');index=i;set=1;side=0;stage='ready';seconds=exercises[index].mode==='time'?exercises[index].duration:0;manualVideo=false;const v=$('demoVideo');v.src=exercises[index].video;v.load();render();playVisual()}
 function displayTime(s){const whole=Math.ceil(Math.max(0,s));return Math.floor(whole/60)+':'+String(whole%60).padStart(2,'0')}
@@ -107,17 +107,21 @@ function act(){const e=exercises[index],timed=e.mode==='time';if(stage==='finish
 $('start').onclick=()=>showStep(0);$('action').onclick=act;$('back').onclick=()=>show('home');$('stop').onclick=()=>show('finish');$('previous').onclick=()=>{if(index>0)showStep(index-1)};$('skip').onclick=()=>index===exercises.length-1?show('finish'):showStep(index+1);$('restart').onclick=()=>show('home');
 $('visualToggle').onclick=()=>{const v=$('demoVideo');if(v.paused){manualVideo=false;playVisual(true)}else{manualVideo=true;v.pause()}};
 $('demoVideo').onplay=()=>$('visualToggle').textContent='Pausar vídeo';$('demoVideo').onpause=()=>$('visualToggle').textContent='Reproduir';document.addEventListener('visibilitychange',()=>{if(document.hidden&&screen==='exercise'){pause();$('demoVideo').pause()}});
+var movaraSessionToken=null,movaraSessionDate=null;
 function renderDiary(){
- const row=readHomeDiary()[dayKey()]||{};
+ const api=window.MovaraSessions;
+ if(!api){$('markNote').textContent='No s’ha pogut carregar el diari. Comprova les actualitzacions.';return;}
+ const date=movaraSessionDate??api.day(),row=api.rows(date).find(x=>x.id===movaraSessionToken)||{},n=api.count([date]);
  document.querySelectorAll('[data-mark]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mark===row.status)));
- $('markNote').textContent=row.status?'Marca d’avui: '+homeDiaryStatus[row.status]:'Encara no has desat cap marca d’avui.';
+ $('markNote').textContent=(row.status?'Aquesta sessió: '+(row.status==='none'?'No feta':homeDiaryStatus[row.status]):'Aquesta sessió encara no està marcada.')+' · '+n+' '+(n===1?'entrenament':'entrenaments')+' avui.';
  for(const [id,key] of [['painBefore','before'],['painAfter','after']]){
-  const el=$(id);el.replaceChildren(new Option('Sense anotar',''),...Array.from({length:11},(_,n)=>new Option(n===0?'0 · Sense dolor':n===10?'10 · Dolor màxim':String(n),String(n))));
-  el.value=row[key]??'';
+  const el=$(id);el.replaceChildren(new Option('Sense anotar',''),...Array.from({length:11},(_,n)=>new Option(n===0?'0 · Sense dolor':n===10?'10 · Dolor màxim':String(n),String(n))));el.value=row[key]??'';
  }
 }
 function saveDiaryPatch(patch){
- const ok=writeHomeDiary(updateHomeDiary(readHomeDiary(),dayKey(),patch));
+ const api=window.MovaraSessions;if(!api){$('markNote').textContent='No s’ha pogut carregar el diari.';return;}
+ if(!movaraSessionToken){movaraSessionToken=api.id();movaraSessionDate=api.day();}
+ const ok=api.save(movaraSessionDate,movaraSessionToken,"Genoll · Nivell 3",patch);
  if(ok)renderDiary();else $('markNote').textContent='Aquest navegador no deixa desar el diari.';
 }
 document.querySelectorAll('[data-mark]').forEach(b=>b.onclick=()=>saveDiaryPatch({status:b.dataset.mark}));
